@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mini-bb (browser board)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="auth-gate" class="auth-gate hidden">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <img src="/favicon.svg" alt="mini-bb" class="auth-brand-icon" />
+          <h1 class="auth-title">mini-bb</h1>
+        </div>
+        <p class="auth-desc">부부 전용 브라우저 위젯 보드에 로그인하세요.</p>
+        <button id="btn-google-login" class="btn btn-primary auth-login-btn" type="button">
+          Google 계정으로 로그인
+        </button>
+        <p id="auth-error" class="auth-error hidden"></p>
+      </div>
+    </div>
+
+    <div id="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand">
+            <img src="/favicon.svg" alt="mini-bb" class="brand-icon" />
+            <span class="brand-name">mini-bb</span>
+          </div>
+          <nav id="board-tabs" class="board-tabs" aria-label="보드 목록"></nav>
+          <button id="btn-new-board" class="btn btn-ghost btn-sm" title="새 보드 추가">+ 보드</button>
+        </div>
+        <div class="topbar-right">
+          <span id="auth-user-email" class="auth-user-email hidden desktop-only"></span>
+          <button id="btn-logout" class="btn btn-ghost btn-sm hidden" title="로그아웃">로그아웃</button>
+          <button id="btn-export-json" class="btn btn-ghost btn-sm desktop-only" title="전체 워크스페이스 JSON 내보내기">내보내기</button>
+          <button id="btn-import-json" class="btn btn-ghost btn-sm desktop-only" title="JSON 가져오기">가져오기</button>
+          <input id="input-import-json" type="file" accept="application/json" hidden />
+          <button id="btn-theme-toggle" class="btn-theme-icon" title="테마 전환" aria-label="테마 전환"></button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <div id="board-meta-bar" class="board-meta-bar">
+          <div id="board-meta-left" class="board-meta-left"></div>
+          <div class="board-meta-right">
+            <div class="desktop-widget-btns">
+              <button id="btn-add-bookmarks" class="btn btn-primary btn-sm">+ Bookmarks</button>
+              <button id="btn-add-iframes" class="btn btn-primary btn-sm">+ iFrames</button>
+              <button id="btn-add-markdown" class="btn btn-primary btn-sm">+ Markdown</button>
+              <button id="btn-add-visuals" class="btn btn-primary btn-sm">+ Visuals</button>
+              <button id="btn-add-bases" class="btn btn-primary btn-sm">+ Bases</button>
+            </div>
+            <button id="btn-mobile-add-widget" class="btn btn-primary btn-sm mobile-only">+ 위젯</button>
+          </div>
+        </div>
+        <div class="grid-stack" id="masonry-grid"></div>
+      </main>
+    </div>
+
+    <!-- 공통 모달 -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title"></h2>
+          <button id="modal-close" class="btn-icon" aria-label="닫기">&times;</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
