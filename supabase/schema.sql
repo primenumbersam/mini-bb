@@ -39,7 +39,11 @@ create table if not exists public.widgets (
 alter publication supabase_realtime add table public.boards;
 alter publication supabase_realtime add table public.widgets;
 
--- 4. RLS 활성화 및 부부 2인 화이트리스트 + 비공개 보드 분리 정책
+-- 4. API 권한 부여 및 RLS 활성화 (부부 2인 화이트리스트 + 비공개 보드 분리 정책)
+grant usage on schema public to authenticated;
+grant all on table public.boards, public.widgets to authenticated;
+grant execute on function public.is_allowed_user() to authenticated;
+
 alter table public.boards enable row level security;
 alter table public.widgets enable row level security;
 
