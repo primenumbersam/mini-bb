@@ -3,6 +3,7 @@ import type {
   BookmarksPayload,
   IframesPayload,
   MarkdownPayload,
+  RssPayload,
   VisualsPayload,
   Widget,
   WidgetPayload,
@@ -11,6 +12,7 @@ import { renderBasesWidget } from './bases';
 import { renderBookmarksWidget } from './bookmarks';
 import { renderIframesWidget } from './iframes';
 import { renderMarkdownWidget } from './markdown';
+import { renderRssWidget } from './rss';
 import { renderVisualsWidget } from './visuals';
 
 export interface WidgetCallbacks {
@@ -116,6 +118,17 @@ export function createWidgetCard(
   } else if (widget.type === 'bases') {
     renderBasesWidget({
       widget: widget as Widget<BasesPayload>,
+      headerActions: actionsEl,
+      body,
+      onUpdate: async (nextPayload) => {
+        latestPayload = nextPayload;
+        updateTitle(nextPayload.title);
+        await callbacks.onUpdatePayload(widget.id, nextPayload);
+      },
+    });
+  } else if (widget.type === 'rss') {
+    renderRssWidget({
+      widget: widget as Widget<RssPayload>,
       headerActions: actionsEl,
       body,
       onUpdate: async (nextPayload) => {

@@ -1,4 +1,4 @@
-export type WidgetType = 'bookmarks' | 'iframes' | 'markdown' | 'visuals' | 'bases';
+export type WidgetType = 'bookmarks' | 'iframes' | 'markdown' | 'visuals' | 'bases' | 'rss';
 
 export interface BookmarkItem {
   title: string;
@@ -52,12 +52,25 @@ export interface BasesPayload {
   items: BaseItem[];
 }
 
+export interface RssSource {
+  id: string;
+  label: string;
+  url: string;
+}
+
+export interface RssPayload {
+  title: string;
+  sources: RssSource[];
+  activeSourceId?: string;
+}
+
 export type WidgetPayload =
   | BookmarksPayload
   | IframesPayload
   | MarkdownPayload
   | VisualsPayload
-  | BasesPayload;
+  | BasesPayload
+  | RssPayload;
 
 export interface WidgetLayout {
   id: string;

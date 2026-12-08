@@ -1,4 +1,4 @@
-## mini-bb (browser board) 프로젝트 기술 명세서 (SPEC.md)
+## mini-bb (browser board) 프로젝트 기술 명세서
 
 ### 1. 프로젝트 개요
 

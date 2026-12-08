@@ -3,7 +3,7 @@
 정리광(Neat Freaks)을 위한 시작페이지 대시보드. (c.f. Start.me, Chrome Start Tab, Google Keep)
 
 - 스택: Vanilla TypeScript, Gridstack.js, Supabase + Vercel
-- 기능: 여러 PC와 브라우저에 흩어진 북마크, 임베드 위젯, 마크다운 메모(수식·다이어그램), 데이터 차트, 첨부파일을 한 화면의 12컬럼 그리드에서 관리한다.
+- 기능: 여러 PC와 브라우저에 흩어진 북마크, 임베드 위젯, 마크다운 메모(수식·다이어그램), 데이터 차트, 첨부파일, RSS 피드 리더를 한 화면의 12컬럼 그리드에서 관리한다.
 - 실행 모드: 환경 변수 없이 실행하면 브라우저 로컬 저장소(`localStorage`, `IndexedDB`) 모드로 동작하며, Supabase와 Vercel을 연결하면 Google 로그인 기반 실시간 동기화 모드로 사용할 수 있다.
 
 ---
@@ -80,6 +80,7 @@ VITE_ALLOWED_EMAILS=user1@gmail.com,user2@gmail.com
 3. 배포 완료 후 발급된 도메인(`https://<your-app>.vercel.app`)을 아래 두 곳에 등록한다.
    - Supabase Dashboard -> Authentication -> URL Configuration: Site URL에 `https://<your-app>.vercel.app` 입력, Redirect URLs에 `https://<your-app>.vercel.app/**` 추가
    - GCP -> OAuth 2.0 클라이언트 ID -> 승인된 자바스크립트 원본에 `https://<your-app>.vercel.app` 추가
+4. RSS 위젯용 프록시(`api/rss.ts`)는 별도 Vercel 설정 없이 푸시 시 `/api/rss` Serverless Function으로 자동 배포된다. (기존 DB에 `'rss'` 타입을 추가할 때는 Supabase SQL Editor에서 `widgets_type_check` 제약 조건을 갱신해야 한다.)
 
 ---
 

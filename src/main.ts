@@ -9,6 +9,7 @@ import { isAllowedEmail, isSupabaseConfigured, supabase } from './supabase_clien
 import type { RealtimeChannel, Session } from '@supabase/supabase-js';
 import type { Board, Widget, WidgetPayload, WorkspaceSnapshot } from './types';
 import { extractDomain, normalizeUrl, parseUrlsFromText } from './widgets/bookmarks';
+import { parseRssSourcesText } from './rss_parser';
 import { FRED_SAMPLE_CSV } from './sample_fred';
 
 const THEME_KEY = 'mini_bb_theme';
@@ -388,6 +389,7 @@ function bindToolbarActions(): void {
         { label: '+ Markdown (메모 / 수식 / 다이어그램)', targetId: 'btn-add-markdown' },
         { label: '+ Visuals (Tidy CSV / 차트 / 테이블)', targetId: 'btn-add-visuals' },
         { label: '+ Bases (파일 / 이미지 갤러리)', targetId: 'btn-add-bases' },
+        { label: '+ RSS (RSS / Atom 피드 리더)', targetId: 'btn-add-rss' },
       ];
 
       for (const choice of widgetChoices) {
@@ -746,6 +748,91 @@ function bindToolbarActions(): void {
             title: titleInput.value.trim() || 'Bases',
             viewMode: viewSelect.value === 'table' ? 'table' : 'gallery',
             items: [],
+          },
+        });
+        gridManager.addWidget(created, buildWidgetElement(created), true);
+        closeModal();
+      });
+
+      container.appendChild(form);
+      titleInput.focus();
+    });
+  });
+
+  document.getElementById('btn-add-rss')?.addEventListener('click', () => {
+    openModal('RSS 위젯 추가', (container) => {
+      const form = document.createElement('form');
+      form.className = 'modal-form';
+
+      const titleInput = document.createElement('input');
+      titleInput.type = 'text';
+      titleInput.className = 'input';
+      titleInput.placeholder = '위젯 제목 (예: 긱뉴스, 연합인포맥스)';
+      titleInput.required = true;
+
+      const presetRow = document.createElement('div');
+      presetRow.className = 'rss-preset-row';
+
+      const geekBtn = document.createElement('button');
+      geekBtn.type = 'button';
+      geekBtn.className = 'btn btn-ghost btn-sm';
+      geekBtn.textContent = '샘플: 긱뉴스';
+
+      const infoBtn = document.createElement('button');
+      infoBtn.type = 'button';
+      infoBtn.className = 'btn btn-ghost btn-sm';
+      infoBtn.textContent = '샘플: 연합인포맥스';
+
+      const textarea = document.createElement('textarea');
+      textarea.className = 'input';
+      textarea.rows = 6;
+      textarea.placeholder =
+        '한 줄에 하나씩 입력 (탭이 여러 개면 "탭이름: URL" 형식)\n예:\n전체: https://news.einfomax.co.kr/rss/allArticle.xml\n국제: https://news.einfomax.co.kr/rss/S1N23.xml';
+      textarea.required = true;
+
+      geekBtn.addEventListener('click', () => {
+        titleInput.value = '긱뉴스';
+        textarea.value = '긱뉴스: https://feeds.feedburner.com/geeknews-feed';
+      });
+
+      infoBtn.addEventListener('click', () => {
+        titleInput.value = '연합인포맥스';
+        textarea.value = [
+          '전체: https://news.einfomax.co.kr/rss/allArticle.xml',
+          '국제: https://news.einfomax.co.kr/rss/S1N23.xml',
+          '채권/외환: https://news.einfomax.co.kr/rss/S1N16.xml',
+          '해외주식: https://news.einfomax.co.kr/rss/S1N21.xml',
+        ].join('\n');
+      });
+
+      presetRow.appendChild(geekBtn);
+      presetRow.appendChild(infoBtn);
+
+      const submit = document.createElement('button');
+      submit.type = 'submit';
+      submit.className = 'btn btn-primary';
+      submit.textContent = '추가';
+
+      form.appendChild(presetRow);
+      form.appendChild(titleInput);
+      form.appendChild(textarea);
+      form.appendChild(submit);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = titleInput.value.trim() || 'RSS';
+        const sources = parseRssSourcesText(textarea.value, title);
+        if (sources.length === 0) return;
+
+        const created = await adapter.createWidget({
+          board_id: activeBoardId,
+          type: 'rss',
+          w: 6,
+          h: 6,
+          payload: {
+            title,
+            sources,
+            activeSourceId: sources[0].id,
           },
         });
         gridManager.addWidget(created, buildWidgetElement(created), true);

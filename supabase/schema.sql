@@ -26,7 +26,7 @@ create table if not exists public.boards (
 create table if not exists public.widgets (
   id uuid primary key default gen_random_uuid(),
   board_id uuid not null references public.boards(id) on delete cascade,
-  type text not null check (type in ('bookmarks', 'iframes', 'markdown', 'visuals', 'bases')),
+  type text not null check (type in ('bookmarks', 'iframes', 'markdown', 'visuals', 'bases', 'rss')),
   x int not null default 0,
   y int not null default 0,
   w int not null default 4,
